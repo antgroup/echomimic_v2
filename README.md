@@ -196,6 +196,14 @@ export FFMPEG_PATH=/path/to/ffmpeg-4.4-amd64-static
 ```shell
 git lfs install
 git clone https://huggingface.co/BadToBest/EchoMimicV2 pretrained_weights
+git clone https://huggingface.co/lambdalabs/sd-image-variations-diffusers pretrained_weights/sd-image-variations-diffusers
+```
+
+The second repository is required by `app.py` and `app_acc.py` for the reference UNet and image encoder. If `huggingface.co` is unreachable, replace `https://huggingface.co` with `https://hf-mirror.com` in the `git clone` URLs, or set `HF_ENDPOINT` for `linux_setup.sh`. For downloads made through `huggingface_hub` or the `hf` CLI, the same variable is used:
+
+```shell
+export HF_ENDPOINT=https://hf-mirror.com
+bash linux_setup.sh
 ```
 
 The **pretrained_weights** is organized as follows.
@@ -206,6 +214,8 @@ The **pretrained_weights** is organized as follows.
 ├── reference_unet.pth
 ├── motion_module.pth
 ├── pose_encoder.pth
+├── sd-image-variations-diffusers
+│   └── ...
 ├── sd-vae-ft-mse
 │   └── ...
 └── audio_processor
